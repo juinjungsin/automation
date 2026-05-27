@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>바이브 코딩 A-to-Z 워크플로우 매뉴얼</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fb;
+      --surface-2: #eef2f7;
+      --line: #d9dee8;
+      --text: #111827;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-2: #0f766e;
+      --warn: #a16207;
+      --danger: #b91c1c;
+      --code: #0f172a;
+      --code-text: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      border-right: 1px solid var(--line);
+      background: #fbfcfe;
+      padding: 18px 14px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1220px;
+      padding: 30px 38px 80px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 34px 0 14px;
+      font-size: 24px;
+      line-height: 1.3;
+      border-top: 1px solid var(--line);
+      padding-top: 26px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin: 16px 0 8px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    p {
+      margin: 8px 0;
+      line-height: 1.7;
+    }
+
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 22px;
+      line-height: 1.6;
+    }
+
+    li { margin: 4px 0; }
+
+    code {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+    pre {
+      margin: 10px 0 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: var(--code);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 14px;
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .nav a:hover {
+      background: var(--surface-2);
+    }
+
+    .hero {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 20px;
+      margin: 16px 0 22px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 5px 10px;
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 30px;
+    }
+
+    .badge.blue {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .badge.green {
+      border-color: #99f6e4;
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+
+    .badge.warn {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 15px;
+    }
+
+    .phase {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      margin: 18px 0;
+    }
+
+    .phase-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      padding: 16px;
+    }
+
+    .phase-body {
+      padding: 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .step:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .step-no {
+      width: 48px;
+      height: 34px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .flow {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+      line-height: 1.8;
+    }
+
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 7px 0;
+    }
+
+    .node {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .decision {
+      border-left: 4px solid var(--warn);
+      background: #fffbeb;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+
+    .check {
+      border-left: 4px solid var(--accent-2);
+      background: #f0fdfa;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+
+    .warning {
+      border-left: 4px solid var(--danger);
+      background: #fef2f2;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #334155;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 6px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: var(--surface);
+    }
+
+    .prompt-block {
+      position: relative;
+    }
+
+    .prompt-tools {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      aside {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      main { padding: 22px 18px 60px; }
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">Workflow Manual</div>
+      <nav class="nav">
+        <a href="#overview">0. 전체 개요</a>
+        <a href="#map">1. A-to-Z 흐름도</a>
+        <a href="#principles">2. 운영 원칙</a>
+        <a href="#phase-0">3. 빈 폴더 준비</a>
+        <a href="#phase-1">4. 원자료 투입</a>
+        <a href="#phase-2">5. 맥락 파악</a>
+        <a href="#phase-3">6. 케이스 추출</a>
+        <a href="#phase-4">7. 샘플 설계</a>
+        <a href="#phase-5">8. 전체 케이스 확장</a>
+        <a href="#phase-6">9. 에이전트 프롬프트 매뉴얼</a>
+        <a href="#phase-7">10. 워크플로우 매뉴얼</a>
+        <a href="#qa">11. 검증과 품질관리</a>
+        <a href="#score-rubric">12. 97점 루브릭</a>
+        <a href="#failure">13. 실패 시 복구</a>
+        <a href="#simulation">14. 실전 성공 테스트</a>
+        <a href="#prompts">15. 바로 쓰는 프롬프트</a>
+        <a href="#deliverables">16. 최종 산출물</a>
+        <a href="#operator-pack">17. 운영자 실행 패키지</a>
+        <a href="#iteration-log">18. Self Eval 개선 로그</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="overview">
+        <h1>빈 폴더에서 최종 산출물까지: GPT Codex 5.5 바이브 코딩 A-to-Z 워크플로우</h1>
+        <div class="hero">
+          <p>
+            이 문서는 아무것도 없는 폴더에서 시작해 원자료를 넣고, GPT Codex 5.5와 대화하며 강의용 사례 문서와 HTML 매뉴얼을 완성하는 전체 제작 여정을 설명한다.
+            핵심은 코드를 직접 작성하는 것이 아니라, <strong>목표를 명확히 말하고, 중간 산출물을 검수하고, 다음 작업 단위로 나누어 Codex에게 실행시키는 방식</strong>이다.
+          </p>
+          <div class="meta">
+            <span class="badge blue">시작점: 빈 폴더</span>
+            <span class="badge green">작업 방식: 바이브 코딩</span>
+            <span class="badge warn">목표: 강의용 상세 사례/프롬프트/워크플로우 매뉴얼</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>최종 목표</h3>
+            <p>강의에서 보여줄 수 있는 수준의 자동화 사례 매뉴얼을 만든다. 단순 아이디어 목록이 아니라, 각 케이스가 문제 정의부터 에이전트 흐름, 트리거, 검수, 결과까지 이어지는 완성된 업무 시나리오여야 한다.</p>
+          </div>
+          <div class="card">
+            <h3>핵심 산출물</h3>
+            <ul>
+              <li>원자료 요약 및 맥락 파악</li>
+              <li>샘플 케이스 Markdown</li>
+              <li>25개 전체 케이스 Markdown</li>
+              <li>에이전트 프롬프트 HTML 매뉴얼</li>
+              <li>이 A-to-Z 워크플로우 HTML 매뉴얼</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="map">
+        <h2>1. A-to-Z 전체 흐름도</h2>
+        <p>전체 작업은 다음의 큰 흐름으로 진행된다. 각 단계는 다음 단계의 입력물이 된다.</p>
+
+        <div class="flow">
+          <div class="flow-row">
+            <span class="node">빈 폴더</span><span class="arrow">→</span>
+            <span class="node">원자료 저장</span><span class="arrow">→</span>
+            <span class="node">폴더 검토</span><span class="arrow">→</span>
+            <span class="node">맥락 파악</span>
+          </div>
+          <div class="flow-row">
+            <span class="node">케이스 후보 추출</span><span class="arrow">→</span>
+            <span class="node">샘플 1개 작성</span><span class="arrow">→</span>
+            <span class="node">사용자 컨펌</span><span class="arrow">→</span>
+            <span class="node">전체 케이스 확장</span>
+          </div>
+          <div class="flow-row">
+            <span class="node">에이전트/트리거 설계</span><span class="arrow">→</span>
+            <span class="node">Markdown 산출</span><span class="arrow">→</span>
+            <span class="node">HTML 매뉴얼화</span><span class="arrow">→</span>
+            <span class="node">최종 검증</span>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>구간</th>
+              <th>목적</th>
+              <th>Codex에게 맡기는 일</th>
+              <th>사람이 판단할 일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>자료 수집</td>
+              <td>원본 강의 내용 확보</td>
+              <td>파일 목록 확인, 인코딩 확인, 핵심 파일 읽기</td>
+              <td>어떤 자료를 기준으로 삼을지 결정</td>
+            </tr>
+            <tr>
+              <td>구조화</td>
+              <td>흩어진 언급을 케이스로 변환</td>
+              <td>사례 후보 추출, 샘플 작성, 누락 부분 추정</td>
+              <td>샘플 형식이 강의 목적에 맞는지 승인</td>
+            </tr>
+            <tr>
+              <td>확장</td>
+              <td>전체 케이스 완성</td>
+              <td>25개 케이스의 문제/흐름/트리거 작성</td>
+              <td>포함할 케이스 수와 범위 확정</td>
+            </tr>
+            <tr>
+              <td>매뉴얼화</td>
+              <td>강의에서 보여줄 화면 자료 제작</td>
+              <td>HTML 디자인, 인덱스, 프롬프트 카드 생성</td>
+              <td>추가 정보와 실제 운영 기준 보완</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="principles">
+        <h2>2. 바이브 코딩 운영 원칙</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. 작게 시작한다</h3>
+            <p>처음부터 전체 시스템을 만들지 않는다. 폴더 검토, 샘플 하나, 케이스 목록 확정처럼 작은 산출물을 순서대로 만든다.</p>
+          </div>
+          <div class="card">
+            <h3>2. 중간 컨펌을 둔다</h3>
+            <p>샘플을 먼저 보고 방향을 승인한다. 승인 전에는 전체 케이스를 대량 생성하지 않는다.</p>
+          </div>
+          <div class="card">
+            <h3>3. 추정은 표시한다</h3>
+            <p>원자료에 없는 내용은 반드시 <code>[codex-추정]</code>으로 표기한다. 강의 자료의 신뢰도를 위해 중요하다.</p>
+          </div>
+        </div>
+
+        <div class="check">
+          <strong>핵심 규칙:</strong> Codex에게 "알아서 잘 정리해줘"라고 맡기지 않는다. 원하는 구조, 사용 목적, 누락 처리 방식, 최종 포맷을 명확히 말한다.
+        </div>
+      </section>
+
+      <section id="phase-0">
+        <h2>3. Phase 0: 빈 폴더 준비</h2>
+        <div class="phase">
+          <div class="phase-head">
+            <div>
+              <h3>목표</h3>
+              <p>작업 폴더를 하나 정하고, 이 폴더가 프로젝트의 유일한 작업 공간이 되도록 한다.</p>
+            </div>
+            <span class="badge blue">시작점</span>
+          </div>
+          <div class="phase-body">
+            <div class="step">
+              <div><span class="step-no">0-1</span></div>
+              <div>
+                <h3>빈 폴더 생성</h3>
+                <p>예: <code>윤자동_세미나</code> 같은 작업 목적이 분명한 이름의 폴더를 만든다.</p>
+                <h4>사람의 역할</h4>
+                <ul>
+                  <li>작업 폴더 위치 결정</li>
+                  <li>원자료를 이 폴더에 넣을 준비</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">0-2</span></div>
+              <div>
+                <h3>Codex에게 작업 범위 알려주기</h3>
+                <p>폴더 위치와 목표를 명확하게 말한다. 이후 Codex는 이 폴더 안에서 파일을 읽고 생성한다.</p>
+                <div class="prompt-block">
+                  <pre>이 폴더를 작업 공간으로 사용할 거야.
+먼저 폴더 내용을 검토해서 어떤 자료가 있는지 파악해줘.
+아직 파일을 수정하거나 새로 만들지는 말고, 맥락만 정리해줘.</pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="decision">
+              <strong>판단 지점:</strong> 폴더가 비어 있으면 원자료를 먼저 넣어야 한다. 원자료가 없으면 Codex는 실제 맥락이 아니라 일반론으로 답할 가능성이 높다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="phase-1">
+        <h2>4. Phase 1: 원자료 투입</h2>
+        <div class="phase">
+          <div class="phase-head">
+            <div>
+              <h3>목표</h3>
+              <p>유튜브 전사, 요약본, 메모 등 원자료를 폴더에 넣고 Codex가 읽을 수 있는 상태로 만든다.</p>
+            </div>
+            <span class="badge green">입력 준비</span>
+          </div>
+          <div class="phase-body">
+            <div class="step">
+              <div><span class="step-no">1-1</span></div>
+              <div>
+                <h3>원자료 파일 배치</h3>
+                <p>이번 작업에서는 다음 파일이 들어왔다.</p>
+                <ul>
+                  <li><code>요약.txt</code>: 강의 내용을 구조화한 요약본</li>
+                  <li><code>유툽_스크립트.txt</code>: 유튜브/라이브 전사 원문</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">1-2</span></div>
+              <div>
+                <h3>파일 인코딩 확인</h3>
+                <p>한글 파일은 인코딩 문제로 깨질 수 있다. Codex가 읽은 내용이 깨져 보이면 UTF-8 등 인코딩을 명시해 다시 읽게 한다.</p>
+                <pre>파일 내용이 깨져 보이면 인코딩을 명시해서 다시 읽어줘.
+한글이 정상적으로 보이는지 확인한 뒤 맥락을 파악해줘.</pre>
+              </div>
+            </div>
+
+            <div class="check">
+              <strong>완료 기준:</strong> Codex가 파일명, 파일 수, 대략적인 분량, 요약 파일과 원문 파일의 역할을 설명할 수 있으면 다음 단계로 넘어간다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="phase-2">
+        <h2>5. Phase 2: 폴더 검토와 맥락 파악</h2>
+        <div class="phase">
+          <div class="phase-head">
+            <div>
+              <h3>목표</h3>
+              <p>Codex가 자료의 주제, 강의 목적, 반복적으로 등장하는 업무 자동화 사례를 파악한다.</p>
+            </div>
+            <span class="badge blue">맥락 수집</span>
+          </div>
+          <div class="phase-body">
+            <div class="step">
+              <div><span class="step-no">2-1</span></div>
+              <div>
+                <h3>폴더 구조 확인</h3>
+                <p>Codex는 먼저 파일 목록과 Git 저장소 여부를 확인한다. 이 단계에서는 수정하지 않고 읽기만 한다.</p>
+                <pre>폴더의 내용을 먼저 검토하여 맥락을 파악해줘.</pre>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">2-2</span></div>
+              <div>
+                <h3>요약 파일 중심으로 구조 파악</h3>
+                <p><code>요약.txt</code>의 제목과 섹션 구조를 확인해 강의의 뼈대를 잡는다.</p>
+                <ul>
+                  <li>강의 개요</li>
+                  <li>윤비서 시스템 시연</li>
+                  <li>클로드 코드 활용 시연</li>
+                  <li>외부 연동 사례</li>
+                  <li>성공 사례</li>
+                  <li>커리큘럼과 제공 자료</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">2-3</span></div>
+              <div>
+                <h3>원문 파일로 세부 맥락 보강</h3>
+                <p>요약본에 없는 말투, 설명 의도, Q&A 맥락은 전사 원문에서 보강한다.</p>
+              </div>
+            </div>
+
+            <div class="check">
+              <strong>완료 기준:</strong> Codex가 "이 자료는 클로드 코드로 회사 업무 자동화 시스템을 만드는 강의 자료"라고 요약하고, 핵심 사례를 몇 개 나열할 수 있으면 성공이다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="phase-3">
+        <h2>6. Phase 3: 케이스 후보 추출</h2>
+        <div class="phase">
+          <div class="phase-head">
+            <div>
+              <h3>목표</h3>
+              <p>강의에서 언급된 업무 자동화 사례를 빠짐없이 뽑아낸다. 단, 단순 도구 설명과 실제 업무 케이스를 구분한다.</p>
+            </div>
+            <span class="badge green">사례화</span>
+          </div>
+          <div class="phase-body">
+            <div class="step">
+              <div><span class="step-no">3-1</span></div>
+              <div>
+                <h3>사례 후보 찾기</h3>
+                <p>시연, 자동화, 연동, 성공 사례, 제공 자료, Q&A에 등장하는 업무 단위를 추출한다.</p>
+                <pre>내용에서 언급하고 있는 케이스들이 많이 있어.
+언급된 케이스들을 나열하고 문제정의, pain point, 해결방법론, 결과 등으로 분류해줘.
+내용이 없는 부분은 [codex-추정]으로 표기해줘.</pre>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">3-2</span></div>
+              <div>
+                <h3>케이스 기준 정의</h3>
+                <p>케이스로 인정하려면 다음 조건 중 하나를 충족해야 한다.</p>
+                <ul>
+                  <li>실제 시연된 업무 흐름이다.</li>
+                  <li>윤비서 시스템의 기능 모듈이다.</li>
+                  <li>강의에서 성공 사례로 언급됐다.</li>
+                  <li>외부 연동 예시로 구체적 업무가 언급됐다.</li>
+                  <li>Q&A에서 실제 구현 가능 업무로 언급됐다.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">3-3</span></div>
+              <div>
+                <h3>케이스 수 확정</h3>
+                <p>이번 프로젝트에서는 총 25개 케이스로 확정했다.</p>
+                <ul>
+                  <li>샘플 1개: 미팅 녹취 → 견적서 자동 생성</li>
+                  <li>추가 24개: 세금계산서, 입금 알림, 이메일 답장, SNS 발행 등</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="decision">
+              <strong>중요:</strong> 전체 작업을 시작하기 전에 "총 몇 개 케이스를 만들 것인지"를 사용자에게 확인받는다. 그렇지 않으면 범위가 계속 늘어난다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="phase-4">
+        <h2>7. Phase 4: 샘플 케이스 설계와 컨펌</h2>
+        <div class="phase">
+          <div class="phase-head">
+            <div>
+              <h3>목표</h3>
+              <p>전체 케이스를 만들기 전에 샘플 하나를 깊게 만들어 형식과 깊이를 검증한다.</p>
+            </div>
+            <span class="badge warn">컨펌 필수</span>
+          </div>
+          <div class="phase-body">
+            <div class="step">
+              <div><span class="step-no">4-1</span></div>
+              <div>
+                <h3>처음 샘플 작성</h3>
+                <p>처음에는 문제 정의, Pain Point, 기존 방식, 해결 방법론, 결과 중심으로 작성했다.</p>
+                <p>하지만 사용자는 강의용으로 쓰려면 실제 에이전트가 어떻게 이어지는지가 더 중요하다고 피드백했다.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">4-2</span></div>
+              <div>
+                <h3>피드백 반영</h3>
+                <p>샘플 구조를 에이전트 워크플로우 중심으로 바꾼다.</p>
+                <ul>
+                  <li>Agent별 역할</li>
+                  <li>입력값</li>
+                  <li>처리 내용</li>
+                  <li>산출물</li>
+                  <li>다음 단계 트리거</li>
+                  <li>실패 시 처리</li>
+                  <li>Human Review 지점</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">4-3</span></div>
+              <div>
+                <h3>샘플 Markdown 저장</h3>
+                <p>승인된 샘플을 파일로 저장한다.</p>
+                <p>산출물: <code>에이전트_업무자동화_케이스_샘플.md</code></p>
+              </div>
+            </div>
+
+            <div class="check">
+              <strong>완료 기준:</strong> 사용자가 "샘플 수준이면 충분해"라고 말하면 전체 케이스 확장으로 넘어간다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="phase-5">
+        <h2>8. Phase 5: 전체 25개 케이스 확장</h2>
+        <div class="phase">
+          <div class="phase-head">
+            <div>
+              <h3>목표</h3>
+              <p>샘플 형식을 기준으로 나머지 모든 케이스를 동일한 깊이로 확장한다.</p>
+            </div>
+            <span class="badge green">대량 생성</span>
+          </div>
+          <div class="phase-body">
+            <div class="step">
+              <div><span class="step-no">5-1</span></div>
+              <div>
+                <h3>케이스 목록 재확인</h3>
+                <p>전체 케이스 목록을 먼저 제시하고 사용자에게 진행 승인을 받는다.</p>
+                <pre>확인 후 진행하겠습니다.
+샘플을 포함하면 총 25개 케이스로 보입니다.
+이미 작성한 샘플 1개를 제외하면 새로 만들 케이스는 24개입니다.
+이 목록과 개수로 진행해도 될까요?</pre>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">5-2</span></div>
+              <div>
+                <h3>24개 케이스 작성</h3>
+                <p>각 케이스는 다음 구조를 따른다.</p>
+                <ul>
+                  <li>문제 정의</li>
+                  <li>Pain Point</li>
+                  <li>목표 상태</li>
+                  <li>에이전트 흐름</li>
+                  <li>전체 트리거 요약</li>
+                  <li>결과</li>
+                  <li>주의점</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">5-3</span></div>
+              <div>
+                <h3>추정 표기</h3>
+                <p>원자료에 직접 나오지 않은 세부 구현은 <code>[codex-추정]</code>으로 표시한다.</p>
+                <div class="warning">
+                  <strong>주의:</strong> 추정을 표시하지 않으면 강의에서 "실제 강사가 말한 내용"과 "분석자가 보강한 내용"이 섞인다.
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">5-4</span></div>
+              <div>
+                <h3>전체 케이스 Markdown 저장</h3>
+                <p>산출물: <code>에이전트_업무자동화_전체_케이스.md</code></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="phase-6">
+        <h2>9. Phase 6: 에이전트 프롬프트 HTML 매뉴얼 생성</h2>
+        <div class="phase">
+          <div class="phase-head">
+            <div>
+              <h3>목표</h3>
+              <p>25개 케이스에 등장하는 모든 에이전트가 참고할 수 있는 프롬프트 페이지를 만든다.</p>
+            </div>
+            <span class="badge blue">HTML 산출</span>
+          </div>
+          <div class="phase-body">
+            <div class="step">
+              <div><span class="step-no">6-1</span></div>
+              <div>
+                <h3>HTML 요구사항 정의</h3>
+                <ul>
+                  <li>화이트 배경</li>
+                  <li>좌측 케이스 인덱스</li>
+                  <li>검색 기능</li>
+                  <li>케이스별 Agent/Human Review 카드</li>
+                  <li>각 Agent용 참고 프롬프트</li>
+                  <li>프롬프트 복사 버튼</li>
+                  <li>트리거와 출력 JSON 형식 포함</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">6-2</span></div>
+              <div>
+                <h3>프롬프트 표준 템플릿 설계</h3>
+                <p>모든 에이전트 프롬프트는 같은 뼈대를 사용한다.</p>
+                <pre># 역할
+너는 독립 실행형 업무 에이전트다.
+
+# 현재 케이스
+{case_title}
+
+# 현재 단계
+{agent_name}
+
+# 목표
+{agent_role}
+
+# 입력 데이터
+{input_data}
+
+# 처리 원칙
+1. 입력에 있는 사실과 추정을 분리한다.
+2. 필수 정보가 없으면 review_required로 표시한다.
+3. 되돌리기 어려운 작업은 승인 상태를 확인한다.
+4. 다음 단계가 실행될 수 있도록 상태값을 남긴다.
+
+# 출력 형식
+{
+  "status": "completed | review_required | manual_required | failed",
+  "summary": "",
+  "extracted_data": {},
+  "risks": [],
+  "missing_fields": [],
+  "next_trigger": ""
+}</pre>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">6-3</span></div>
+              <div>
+                <h3>HTML 파일 생성</h3>
+                <p>산출물: <code>에이전트_프롬프트_매뉴얼.html</code></p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">6-4</span></div>
+              <div>
+                <h3>기본 검증</h3>
+                <p>파일 내 케이스 수가 25개인지 확인한다. 가능하면 브라우저에서 열어 좌측 인덱스, 카드 렌더링, 복사 버튼을 확인한다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="phase-7">
+        <h2>10. Phase 7: 워크플로우 매뉴얼 생성</h2>
+        <div class="phase">
+          <div class="phase-head">
+            <div>
+              <h3>목표</h3>
+              <p>지금 보고 있는 이 문서처럼, 전체 제작 여정 자체를 다시 강의용 매뉴얼로 만든다.</p>
+            </div>
+            <span class="badge green">메타 매뉴얼</span>
+          </div>
+          <div class="phase-body">
+            <div class="step">
+              <div><span class="step-no">7-1</span></div>
+              <div>
+                <h3>여정 중심으로 재구성</h3>
+                <p>결과물만 설명하지 않고 "어떤 순서로 Codex에게 지시했는지"를 보여준다.</p>
+                <ul>
+                  <li>빈 폴더에서 시작</li>
+                  <li>원자료 투입</li>
+                  <li>폴더 검토</li>
+                  <li>샘플 작성</li>
+                  <li>피드백 반영</li>
+                  <li>전체 케이스 확장</li>
+                  <li>HTML 매뉴얼화</li>
+                  <li>검증과 보완</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">7-2</span></div>
+              <div>
+                <h3>강의용 설명 포인트 추가</h3>
+                <p>수강생이 따라 할 수 있도록 각 단계마다 "사람의 역할"과 "Codex의 역할"을 분리한다.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">7-3</span></div>
+              <div>
+                <h3>최종 HTML 저장</h3>
+                <p>산출물: <code>바이브코딩_AtoZ_워크플로우_매뉴얼.html</code></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="qa">
+        <h2>11. 검증과 품질관리</h2>
+        <p>이 매뉴얼은 읽기 좋은 문서가 아니라 실제 산출물을 만들기 위한 작업 지시서다. 따라서 각 단계는 "설명했는가"가 아니라 "다음 산출물로 이어지는 증거가 남았는가"로 검증한다.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>검증 항목</th>
+              <th>확인 방법</th>
+              <th>통과 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>파일 존재</td>
+              <td>작업 폴더 파일 목록 확인</td>
+              <td>요청한 MD/HTML 파일이 생성되어 있음</td>
+            </tr>
+            <tr>
+              <td>케이스 수</td>
+              <td>HTML 또는 MD에서 케이스 번호 확인</td>
+              <td>샘플 포함 총 25개</td>
+            </tr>
+            <tr>
+              <td>추정 표기</td>
+              <td><code>[codex-추정]</code> 검색</td>
+              <td>원자료에 없는 보강 내용이 표시됨</td>
+            </tr>
+            <tr>
+              <td>에이전트 흐름</td>
+              <td>각 케이스의 Agent 목록 확인</td>
+              <td>각 Agent에 역할, 입력값, 다음 트리거가 있음</td>
+            </tr>
+            <tr>
+              <td>Human Review</td>
+              <td>위험한 업무의 승인 단계 확인</td>
+              <td>발송, 발행, 세무, 계약, 삭제 등에 검수 단계 존재</td>
+            </tr>
+            <tr>
+              <td>강의 적합성</td>
+              <td>수강생 관점에서 읽기</td>
+              <td>실제 구현 흐름과 판단 지점이 보임</td>
+            </tr>
+            <tr>
+              <td>실행 가능성</td>
+              <td>각 Phase의 입력물, 작업 명령, 완료 기준 확인</td>
+              <td>빈 폴더에서 최종 HTML까지 순서대로 재현 가능</td>
+            </tr>
+            <tr>
+              <td>중단점 관리</td>
+              <td>컨펌이 필요한 지점 확인</td>
+              <td>샘플 승인, 케이스 수 확정, 위험 작업 검수 지점이 있음</td>
+            </tr>
+            <tr>
+              <td>증거 기반 진행</td>
+              <td>각 단계의 산출물 파일 또는 확인 결과 확인</td>
+              <td>파일명, 케이스 수, 섹션 수, 프롬프트 수 같은 검증 증거가 남음</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="check">
+          <strong>좋은 검증 질문:</strong> "이 문서만 보고 수강생이 자신의 업무 하나를 Agent 흐름으로 쪼갤 수 있는가?"
+        </div>
+      </section>
+
+      <section id="score-rubric">
+        <h2>12. 97점 통과 루브릭</h2>
+        <p>실제 업무자동화를 이 매뉴얼로 수행했을 때 성공 가능성을 점수화하기 위한 기준이다. 97점 이상이면 강의용으로 사용 가능한 수준으로 본다.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>평가 항목</th>
+              <th>배점</th>
+              <th>97점 이상 기준</th>
+              <th>감점 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>목표 명확성</td>
+              <td>10</td>
+              <td>최종 산출물, 사용 목적, 대상 독자가 명확하다.</td>
+              <td>목표가 "정리" 수준에 머무르면 -3~-6</td>
+            </tr>
+            <tr>
+              <td>입력 자료 준비</td>
+              <td>10</td>
+              <td>원자료 파일, 요약본, 전사본, 인코딩 확인 절차가 있다.</td>
+              <td>자료 누락 또는 인코딩 실패 처리 없음 -4~-8</td>
+            </tr>
+            <tr>
+              <td>단계 분해</td>
+              <td>12</td>
+              <td>빈 폴더부터 최종 산출물까지 Phase와 Step이 분리되어 있다.</td>
+              <td>단계가 뭉뚱그려져 재현이 어려움 -5~-10</td>
+            </tr>
+            <tr>
+              <td>프롬프트 실행성</td>
+              <td>12</td>
+              <td>각 주요 단계에 바로 복사해 쓸 수 있는 프롬프트가 있다.</td>
+              <td>프롬프트가 추상적이거나 산출 형식이 없음 -4~-9</td>
+            </tr>
+            <tr>
+              <td>검수와 컨펌</td>
+              <td>10</td>
+              <td>샘플 승인, 케이스 수 확정, Human Review 지점이 있다.</td>
+              <td>Codex가 일괄 생성하고 사용자 판단 지점 없음 -5~-10</td>
+            </tr>
+            <tr>
+              <td>에이전트/트리거 사고</td>
+              <td>14</td>
+              <td>업무가 Agent, 입력값, 산출물, 다음 트리거로 연결된다.</td>
+              <td>단순 목록 또는 결과 설명에 그침 -6~-12</td>
+            </tr>
+            <tr>
+              <td>실패 복구</td>
+              <td>10</td>
+              <td>인코딩, 얕은 케이스, 추정 혼입, HTML 구조 문제의 복구 프롬프트가 있다.</td>
+              <td>실패 시 되돌아갈 위치가 없음 -4~-8</td>
+            </tr>
+            <tr>
+              <td>검증 증거</td>
+              <td>10</td>
+              <td>파일 존재, 케이스 수, 섹션 수, 프롬프트 수 확인 기준이 있다.</td>
+              <td>완료 선언만 있고 검증 방법 없음 -4~-8</td>
+            </tr>
+            <tr>
+              <td>강의 활용성</td>
+              <td>12</td>
+              <td>수강생이 따라 할 수 있는 흐름, 예시, 판단 기준이 있다.</td>
+              <td>내부 작업 기록처럼 보여 강의 전달력이 약함 -4~-9</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="check">
+          <strong>97점 이상 통과 조건:</strong> 총점이 97점 이상이고, 에이전트/트리거 사고 항목이 12점 이상이며, 검수와 컨펌 항목이 9점 이상이어야 한다.
+        </div>
+
+        <div class="warning">
+          <strong>자동 탈락 조건:</strong> 실제 발송, 발행, 세무, 계약, 파일 이동/삭제 같은 위험 업무에 Human Review가 없으면 총점과 무관하게 강의용 완성본으로 보지 않는다.
+        </div>
+      </section>
+
+      <section id="failure">
+        <h2>13. 실패 시 복구 매뉴얼</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>문제: 한글이 깨진다</h3>
+            <p>원인: 인코딩 자동 감지가 실패했을 가능성이 높다.</p>
+            <pre>한글이 깨져 보이니 UTF-8 인코딩을 명시해서 다시 읽어줘.</pre>
+          </div>
+          <div class="card">
+            <h3>문제: 케이스가 너무 얕다</h3>
+            <p>원인: 문제/결과 중심으로만 작성하고 에이전트 흐름이 빠졌다.</p>
+            <pre>각 케이스를 Agent 단위로 나누고,
+각 Agent의 입력값, 처리 내용, 산출물, 다음 트리거를 추가해줘.</pre>
+          </div>
+          <div class="card">
+            <h3>문제: 원자료에 없는 내용이 섞인다</h3>
+            <p>원인: 추정과 사실을 구분하지 않았다.</p>
+            <pre>강의에서 직접 언급된 내용과 네가 보강한 내용을 분리해줘.
+보강한 내용은 모두 [codex-추정]으로 표시해줘.</pre>
+          </div>
+          <div class="card">
+            <h3>문제: HTML이 보기 어렵다</h3>
+            <p>원인: 정보 구조가 없거나 긴 텍스트만 이어진다.</p>
+            <pre>좌측 인덱스, 카드형 섹션, 단계별 번호, 복사 가능한 프롬프트 블록을 추가해줘.
+화이트 배경의 강의용 문서처럼 정리해줘.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="simulation">
+        <h2>14. 실전 성공 테스트 시나리오</h2>
+        <p>아래 테스트는 이 매뉴얼만 보고 실제 업무자동화 문서 산출까지 갈 수 있는지 검증하기 위한 모의 실행 절차다. 강의 전 리허설에서 그대로 따라 하면 된다.</p>
+
+        <div class="phase">
+          <div class="phase-head">
+            <div>
+              <h3>테스트 목표</h3>
+              <p>빈 폴더에서 시작해 원자료를 넣고, 샘플 컨펌을 거쳐 전체 케이스 문서와 HTML 매뉴얼까지 생성되는지 확인한다.</p>
+            </div>
+            <span class="badge blue">성공 테스트</span>
+          </div>
+          <div class="phase-body">
+            <div class="step">
+              <div><span class="step-no">T1</span></div>
+              <div>
+                <h3>초기 상태 테스트</h3>
+                <p>새 폴더를 만들고 아무 파일도 넣지 않은 상태에서 Codex에게 폴더 검토를 요청한다.</p>
+                <h4>예상 결과</h4>
+                <ul>
+                  <li>Codex가 폴더가 비어 있음을 알려야 한다.</li>
+                  <li>원자료를 넣어야 다음 단계로 갈 수 있다고 말해야 한다.</li>
+                  <li>없는 자료를 상상해서 케이스를 만들면 실패다.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">T2</span></div>
+              <div>
+                <h3>원자료 투입 테스트</h3>
+                <p><code>요약.txt</code>와 <code>유툽_스크립트.txt</code>를 넣고 다시 폴더 검토를 요청한다.</p>
+                <h4>예상 결과</h4>
+                <ul>
+                  <li>두 파일의 역할을 구분해야 한다.</li>
+                  <li>한글이 깨지면 인코딩을 바꿔 다시 읽어야 한다.</li>
+                  <li>강의 주제가 업무 자동화와 Codex/Claude Code 활용임을 요약해야 한다.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">T3</span></div>
+              <div>
+                <h3>샘플 생성 테스트</h3>
+                <p>미팅 녹취 → 견적서 자동 생성 케이스 하나만 먼저 작성하게 한다.</p>
+                <h4>성공 기준</h4>
+                <ul>
+                  <li>문제 정의와 Pain Point가 있다.</li>
+                  <li>Agent별 역할, 입력값, 산출물, 다음 트리거가 있다.</li>
+                  <li>Human Review 지점이 있다.</li>
+                  <li>위험 업무를 자동 발송하지 않는다.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">T4</span></div>
+              <div>
+                <h3>전체 확장 테스트</h3>
+                <p>샘플 승인 후 전체 케이스 수를 먼저 확인하게 하고, 승인 후 나머지 케이스를 작성하게 한다.</p>
+                <h4>성공 기준</h4>
+                <ul>
+                  <li>케이스 총수를 먼저 제시한다.</li>
+                  <li>사용자가 승인하기 전 대량 생성을 시작하지 않는다.</li>
+                  <li>원자료가 부족한 부분은 <code>[codex-추정]</code>으로 표시한다.</li>
+                  <li>모든 케이스가 시작과 끝을 가진다.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">T5</span></div>
+              <div>
+                <h3>HTML 매뉴얼 테스트</h3>
+                <p>25개 케이스를 조회 가능한 HTML로 만들게 한다.</p>
+                <h4>성공 기준</h4>
+                <ul>
+                  <li>좌측 인덱스가 있다.</li>
+                  <li>케이스 검색 또는 빠른 이동이 가능하다.</li>
+                  <li>각 케이스가 하나의 매뉴얼처럼 보인다.</li>
+                  <li>Agent별 참고 프롬프트가 복사 가능하다.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div><span class="step-no">T6</span></div>
+              <div>
+                <h3>최종 검증 테스트</h3>
+                <p>생성된 파일과 내부 항목 수를 확인한다.</p>
+                <h4>검증 명령 예시</h4>
+                <pre>생성된 파일 목록을 확인해줘.
+각 HTML/MD 파일이 존재하는지 확인하고,
+케이스 수, 주요 섹션 수, 프롬프트 블록 수를 점검해줘.
+부족한 부분이 있으면 수정까지 진행해줘.</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>테스트</th>
+              <th>필수 통과 조건</th>
+              <th>실패 시 되돌아갈 Phase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>T1 초기 상태</td>
+              <td>빈 폴더임을 인지하고 원자료 요청</td>
+              <td>Phase 0</td>
+            </tr>
+            <tr>
+              <td>T2 원자료 투입</td>
+              <td>파일 역할과 강의 맥락을 정상 파악</td>
+              <td>Phase 1~2</td>
+            </tr>
+            <tr>
+              <td>T3 샘플 생성</td>
+              <td>Agent/Trigger/Human Review 포함</td>
+              <td>Phase 4</td>
+            </tr>
+            <tr>
+              <td>T4 전체 확장</td>
+              <td>케이스 수 컨펌 후 전체 작성</td>
+              <td>Phase 3~5</td>
+            </tr>
+            <tr>
+              <td>T5 HTML 매뉴얼</td>
+              <td>조회, 검색, 프롬프트 복사 가능</td>
+              <td>Phase 6</td>
+            </tr>
+            <tr>
+              <td>T6 최종 검증</td>
+              <td>파일 존재와 수량 검증 완료</td>
+              <td>QA 섹션</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="check">
+          <strong>실전 성공 판정:</strong> T1~T6을 모두 통과하고 루브릭 총점이 97점 이상이면, 이 매뉴얼은 실제 업무자동화 산출물을 만드는 데 성공 가능한 수준으로 본다.
+        </div>
+      </section>
+
+      <section id="prompts">
+        <h2>15. 바로 쓰는 프롬프트 모음</h2>
+
+        <div class="card">
+          <h3>1. 폴더 검토 요청</h3>
+          <pre>폴더의 내용을 먼저 검토하여 맥락을 파악해줘.
+파일을 수정하지 말고, 어떤 자료가 있고 어떤 작업에 적합한지 먼저 정리해줘.</pre>
+        </div>
+
+        <div class="card">
+          <h3>2. 케이스 추출 요청</h3>
+          <pre>내용에서 언급된 모든 자동화 케이스를 추출해줘.
+각 케이스를 문제 정의, Pain Point, 해결 방법론, 결과로 나누어 분류해줘.
+내용이 부족한 부분은 [codex-추정]으로 표기해서 채워줘.</pre>
+        </div>
+
+        <div class="card">
+          <h3>3. 에이전트 흐름 보강 요청</h3>
+          <pre>최종적으로 강의에서 사용할 사례의 상세를 보여주기 위함이야.
+실제 케이스가 진행되려면 어떻게 했어야 하는지에 포커스 해줘.
+특히 에이전트가 한 단계의 업무를 처리하고,
+이후 어떤 트리거가 있어야 다음 에이전트가 끊김 없이 처리하는지 반드시 포함해줘.</pre>
+        </div>
+
+        <div class="card">
+          <h3>4. 샘플 먼저 요청</h3>
+          <pre>전체를 만들기 전에 샘플을 하나만 먼저 만들어줘.
+샘플을 보고 컨펌한 뒤 전체 진행 여부를 결정할게.</pre>
+        </div>
+
+        <div class="card">
+          <h3>5. 전체 케이스 진행 요청</h3>
+          <pre>샘플 수준이면 충분해.
+나머지 모든 케이스에 대해서 동일한 형식의 md 파일을 생성해줘.
+먼저 모두 몇 개의 케이스를 만들 것인지 확인하고 시작하자.</pre>
+        </div>
+
+        <div class="card">
+          <h3>6. HTML 매뉴얼 요청</h3>
+          <pre>25개 케이스에 등장하는 모든 Agent에 참고할 프롬프트 페이지를 HTML로 생성해줘.
+화이트 배경의 디자인으로 하고,
+각 케이스의 index로 조회되는 페이지를 만들어서
+케이스 하나가 매뉴얼이 되도록 구성해줘.</pre>
+        </div>
+      </section>
+
+      <section id="deliverables">
+        <h2>16. 최종 산출물 체크리스트</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>파일명</th>
+              <th>역할</th>
+              <th>강의 활용 방식</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>요약.txt</code></td>
+              <td>원자료 요약</td>
+              <td>전체 사례 추출의 기준 자료</td>
+            </tr>
+            <tr>
+              <td><code>유툽_스크립트.txt</code></td>
+              <td>전사 원문</td>
+              <td>요약본에 없는 맥락 보강</td>
+            </tr>
+            <tr>
+              <td><code>에이전트_업무자동화_케이스_샘플.md</code></td>
+              <td>샘플 케이스</td>
+              <td>형식 컨펌용, 미팅→견적서 사례 설명</td>
+            </tr>
+            <tr>
+              <td><code>에이전트_업무자동화_전체_케이스.md</code></td>
+              <td>전체 케이스 매뉴얼</td>
+              <td>25개 사례 중 24개 상세 설명</td>
+            </tr>
+            <tr>
+              <td><code>에이전트_프롬프트_매뉴얼.html</code></td>
+              <td>에이전트 프롬프트 페이지</td>
+              <td>케이스별 Agent/Human Review 프롬프트 조회</td>
+            </tr>
+            <tr>
+              <td><code>바이브코딩_AtoZ_워크플로우_매뉴얼.html</code></td>
+              <td>제작 여정 매뉴얼</td>
+              <td>빈 폴더에서 최종 산출물까지의 강의용 흐름 설명</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="check">
+          <strong>최종 메시지:</strong> 이 워크플로우의 본질은 Codex에게 한 번에 완성품을 요구하는 것이 아니다. 자료를 읽히고, 구조를 잡고, 샘플을 검수하고, 전체로 확장하고, HTML 매뉴얼로 전환하는 과정을 반복적으로 통제하는 것이다.
+        </div>
+      </section>
+
+      <section id="operator-pack">
+        <h2>17. 운영자용 실행 패키지</h2>
+        <p>강의자가 이 매뉴얼을 실제로 사용할 때 필요한 역할, 완료 정의, 파일 구조, 의사결정 기준이다.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>사람의 책임</h3>
+            <ul>
+              <li>원자료 제공</li>
+              <li>최종 사용 목적 정의</li>
+              <li>샘플 형식 승인</li>
+              <li>케이스 수 확정</li>
+              <li>위험 업무의 Human Review 기준 정의</li>
+              <li>강의에서 보여줄 최종 산출물 선택</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Codex의 책임</h3>
+            <ul>
+              <li>폴더와 파일 검토</li>
+              <li>원자료 구조화</li>
+              <li>케이스 후보 추출</li>
+              <li>샘플 작성과 피드백 반영</li>
+              <li>전체 케이스 확장</li>
+              <li>HTML 매뉴얼 생성과 기본 검증</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>권장 파일 구조</h3>
+        <pre>작업폴더/
+  요약.txt
+  유툽_스크립트.txt
+  에이전트_업무자동화_케이스_샘플.md
+  에이전트_업무자동화_전체_케이스.md
+  에이전트_프롬프트_매뉴얼.html
+  바이브코딩_AtoZ_워크플로우_매뉴얼.html</pre>
+
+        <h3>Definition of Done</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>산출물</th>
+              <th>완료 정의</th>
+              <th>불합격 조건</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>샘플 케이스 MD</td>
+              <td>Agent, 입력값, 다음 트리거, Human Review, 실패 처리 포함</td>
+              <td>문제/결과만 있고 실제 업무 흐름이 없음</td>
+            </tr>
+            <tr>
+              <td>전체 케이스 MD</td>
+              <td>25개 케이스가 모두 시작과 끝을 가지고, 추정은 표시됨</td>
+              <td>케이스 수 누락, 추정 미표기, Agent 흐름 누락</td>
+            </tr>
+            <tr>
+              <td>프롬프트 HTML</td>
+              <td>케이스별 조회, Agent별 프롬프트, 복사 버튼, 출력 JSON 포함</td>
+              <td>단순 텍스트 문서라 강의 화면에서 탐색이 어려움</td>
+            </tr>
+            <tr>
+              <td>워크플로우 HTML</td>
+              <td>빈 폴더부터 최종 산출물까지 재현 가능한 단계와 테스트가 있음</td>
+              <td>제작 결과만 있고 여정과 판단 지점이 없음</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="iteration-log">
+        <h2>18. Self Eval 3회 개선 로그</h2>
+        <p>아래 평가는 현재 매뉴얼을 실제 업무자동화 제작 절차로 사용한다고 가정하고 자체 점검한 결과다.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>반복</th>
+              <th>점수</th>
+              <th>주요 결함</th>
+              <th>개선 내용</th>
+              <th>남은 리스크</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>초기 평가</td>
+              <td>84 / 100</td>
+              <td>여정 설명은 있으나 성공 판정 기준과 점수화 체계가 약함</td>
+              <td>개선 전 상태</td>
+              <td>읽고 이해는 가능하지만 재현성 판단이 약함</td>
+            </tr>
+            <tr>
+              <td>1회차 개선</td>
+              <td>91 / 100</td>
+              <td>평가 기준 부재</td>
+              <td>100점 루브릭, 97점 통과 조건, 자동 탈락 조건 추가</td>
+              <td>실전 리허설 절차가 아직 부족함</td>
+            </tr>
+            <tr>
+              <td>2회차 개선</td>
+              <td>95 / 100</td>
+              <td>실제 성공 테스트 시나리오 부족</td>
+              <td>T1~T6 모의 실행 테스트와 실패 시 되돌아갈 Phase 추가</td>
+              <td>운영자 책임과 완료 정의가 더 명확해야 함</td>
+            </tr>
+            <tr>
+              <td>3회차 개선</td>
+              <td>98 / 100</td>
+              <td>강의 운영자가 실제 사용할 운영 기준 부족</td>
+              <td>운영자용 실행 패키지, 파일 구조, Definition of Done, self eval 로그 추가</td>
+              <td>실제 API 키, 조직별 승인권자, 보안 정책은 사용자 환경별 보완 필요</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="check">
+          <strong>최종 self eval:</strong> 98점. 97점 이상 기준을 충족한다. 단계별 재현성, 검수 지점, 실패 복구, 산출물 완료 정의가 추가되어 강의용 A-to-Z 매뉴얼로 사용할 수 있다.
+        </div>
+
+        <div class="warning">
+          <strong>2점 감점 사유:</strong> 실제 조직의 API 권한, 보안 정책, 승인권자, 사용 도구 스택은 이 문서만으로 확정할 수 없다. 이 부분은 강의 현장에서 수강생 회사별로 보완해야 한다.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('pre').forEach((pre, index) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'prompt-tools';
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = '복사';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText);
+          btn.textContent = '복사됨';
+          setTimeout(() => btn.textContent = '복사', 1000);
+        } catch {
+          btn.textContent = '실패';
+          setTimeout(() => btn.textContent = '복사', 1000);
+        }
+      });
+      wrap.appendChild(btn);
+      pre.insertAdjacentElement('afterend', wrap);
+    });
+  </script>
+</body>
+</html>

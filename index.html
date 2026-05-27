@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>업무 자동화 케이스 & 하네스 에이전트 종합 포털</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fb;
+      --surface-2: #eef2f7;
+      --line: #d8dee9;
+      --text: #111827;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --green: #047857;
+      --warn: #a16207;
+      --red: #b91c1c;
+      --code: #0f172a;
+      --code-text: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      border-right: 1px solid var(--line);
+      background: #fbfcfe;
+      padding: 20px 16px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1280px;
+      padding: 32px 40px 80px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 34px 0 14px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 8px 0;
+      line-height: 1.7;
+    }
+
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 22px;
+      line-height: 1.6;
+    }
+
+    li { margin: 4px 0; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    code {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+    pre {
+      margin: 10px 0 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: var(--code);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 14px;
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #334155;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .nav a {
+      display: block;
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .nav a:hover {
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+
+    .side-note {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .hero {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 20px;
+      margin: 18px 0 22px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge.blue {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .badge.green {
+      border-color: #99f6e4;
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+
+    .badge.warn {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 15px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--surface);
+      text-decoration: none;
+    }
+
+    .btn.primary {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    .flow {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+      line-height: 1.8;
+    }
+
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 7px 0;
+    }
+
+    .node {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .case-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .case-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 12px;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .case-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .viewer {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      margin-top: 14px;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+    }
+
+    select {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      padding: 0 10px;
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    .viewer-body {
+      padding: 18px;
+      min-height: 420px;
+      max-height: 680px;
+      overflow: auto;
+      background: #fff;
+    }
+
+    .viewer-body h1,
+    .viewer-body h2,
+    .viewer-body h3 {
+      border: 0;
+      padding-top: 0;
+      margin-top: 18px;
+    }
+
+    .viewer-body h1 { font-size: 24px; }
+    .viewer-body h2 { font-size: 21px; }
+    .viewer-body h3 { font-size: 17px; }
+
+    .iframe {
+      width: 100%;
+      height: 720px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .note {
+      border-left: 4px solid var(--accent);
+      background: #eff6ff;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      line-height: 1.6;
+    }
+
+    .warn-box {
+      border-left: 4px solid var(--warn);
+      background: #fffbeb;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      line-height: 1.6;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      aside {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      main { padding: 22px 18px 60px; }
+      .grid, .grid-3, .case-list { grid-template-columns: 1fr; }
+      .iframe { height: 560px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">업무 자동화 종합 포털</div>
+      <nav class="nav">
+        <a href="#overview">1. 개요</a>
+        <a href="#artifact-map">2. 산출물 맵</a>
+        <a href="#case-index">3. 25개 케이스 인덱스</a>
+        <a href="#html-viewer">4. HTML 매뉴얼 보기</a>
+        <a href="#markdown-viewer">5. Markdown 문서 보기</a>
+        <a href="#harness">6. 하네스 에이전트</a>
+        <a href="#deployment">7. 배포 파일 구성</a>
+        <a href="#qa">8. 배포 전 검증</a>
+      </nav>
+      <div class="side-note">
+        이 포털은 배포용 정적 HTML입니다. 최초 제공 원자료인 <code>요약.txt</code>, <code>유툽_스크립트.txt</code>는 배포 대상에서 제외합니다.
+      </div>
+    </aside>
+
+    <main>
+      <section id="overview">
+        <h1>업무 자동화 케이스 & 하네스 에이전트 종합 포털</h1>
+        <div class="hero">
+          <p>
+            이 파일은 지금까지 생성한 업무 자동화 산출물을 한 곳에서 탐색하기 위한 배포용 정적 HTML입니다.
+            원본 텍스트 파일 없이도 케이스 매뉴얼, 에이전트 프롬프트, A-to-Z 워크플로우, 하네스 에이전트 설계를 볼 수 있도록 구성했습니다.
+          </p>
+          <div class="meta">
+            <span class="badge blue">총 25개 케이스</span>
+            <span class="badge green">하네스 에이전트 25개</span>
+            <span class="badge warn">원본 txt 제외 배포</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>이 포털의 역할</h3>
+            <ul>
+              <li>강의용 사례 전체 구조를 한눈에 보여준다.</li>
+              <li>기존 HTML 매뉴얼로 바로 이동할 수 있다.</li>
+              <li>Markdown 문서를 같은 화면에서 열람할 수 있다.</li>
+              <li>배포 시 포함해야 할 파일과 제외할 파일을 명확히 한다.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>권장 사용 방식</h3>
+            <ul>
+              <li>처음에는 이 포털의 산출물 맵을 보여준다.</li>
+              <li>실제 사례 설명은 케이스/프롬프트/하네스 문서로 이동한다.</li>
+              <li>수강생에게는 HTML 파일 묶음만 배포해도 된다.</li>
+              <li>Markdown은 원문 확인 또는 편집용으로 제공한다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="artifact-map">
+        <h2>2. 산출물 맵</h2>
+        <div class="flow">
+          <div class="flow-row">
+            <span class="node">샘플 케이스 MD</span><span class="arrow">→</span>
+            <span class="node">전체 케이스 MD</span><span class="arrow">→</span>
+            <span class="node">프롬프트 HTML</span>
+          </div>
+          <div class="flow-row">
+            <span class="node">A-to-Z 워크플로우 HTML</span><span class="arrow">→</span>
+            <span class="node">Case09 하네스 MD</span><span class="arrow">→</span>
+            <span class="node">나머지 24케이스 하네스 MD</span>
+          </div>
+          <div class="flow-row">
+            <span class="node">종합 포털 index.html</span><span class="arrow">→</span>
+            <span class="node">정적 배포</span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>케이스 설계</h3>
+            <p>업무 자동화 사례를 문제 정의, Pain Point, 에이전트 흐름, 트리거, 결과로 정리한 문서입니다.</p>
+            <div class="card-actions">
+              <a class="btn primary" href="에이전트_업무자동화_케이스_샘플.md">샘플 MD</a>
+              <a class="btn primary" href="에이전트_업무자동화_전체_케이스.md">전체 케이스 MD</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>강의용 HTML</h3>
+            <p>브라우저에서 바로 보여줄 수 있는 화이트 배경의 매뉴얼입니다.</p>
+            <div class="card-actions">
+              <a class="btn primary" href="에이전트_프롬프트_매뉴얼.html">프롬프트 매뉴얼</a>
+              <a class="btn primary" href="바이브코딩_AtoZ_워크플로우_매뉴얼.html">A-to-Z 매뉴얼</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>하네스 에이전트</h3>
+            <p>각 케이스를 실행 가능한 오케스트레이션 구조로 재정리한 문서입니다.</p>
+            <div class="card-actions">
+              <a class="btn primary" href="case09_매일아침_매출보고_하네스에이전트.md">Case09 하네스</a>
+              <a class="btn primary" href="나머지_24케이스_하네스에이전트.md">24케이스 하네스</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="case-index">
+        <h2>3. 25개 케이스 인덱스</h2>
+        <p>아래 목록은 전체 케이스 구조를 빠르게 파악하기 위한 인덱스입니다. 상세 내용은 케이스 MD 또는 하네스 MD에서 확인합니다.</p>
+        <div id="caseList" class="case-list"></div>
+      </section>
+
+      <section id="html-viewer">
+        <h2>4. HTML 매뉴얼 보기</h2>
+        <p>배포 환경에서는 아래 프레임에서 기존 HTML 매뉴얼을 바로 확인할 수 있습니다. 브라우저 보안 설정에 따라 로컬 파일에서는 프레임이 제한될 수 있으므로, 직접 열기 링크도 함께 제공합니다.</p>
+
+        <div class="viewer">
+          <div class="viewer-toolbar">
+            <div>
+              <label for="htmlSelect"><strong>HTML 문서 선택</strong></label>
+              <select id="htmlSelect">
+                <option value="에이전트_프롬프트_매뉴얼.html">에이전트 프롬프트 매뉴얼</option>
+                <option value="바이브코딩_AtoZ_워크플로우_매뉴얼.html">바이브코딩 A-to-Z 워크플로우 매뉴얼</option>
+              </select>
+            </div>
+            <a id="openHtml" class="btn primary" href="에이전트_프롬프트_매뉴얼.html">새 탭에서 열기</a>
+          </div>
+          <iframe id="htmlFrame" class="iframe" src="에이전트_프롬프트_매뉴얼.html" title="HTML 매뉴얼"></iframe>
+        </div>
+      </section>
+
+      <section id="markdown-viewer">
+        <h2>5. Markdown 문서 보기</h2>
+        <p>배포 환경에서는 Markdown 문서를 불러와 HTML로 간단 렌더링합니다. 로컬 <code>file://</code> 환경에서 fetch가 차단되면 직접 열기 버튼을 사용하세요.</p>
+        <div class="viewer">
+          <div class="viewer-toolbar">
+            <div>
+              <label for="mdSelect"><strong>Markdown 문서 선택</strong></label>
+              <select id="mdSelect">
+                <option value="에이전트_업무자동화_케이스_샘플.md">샘플 케이스 매뉴얼</option>
+                <option value="에이전트_업무자동화_전체_케이스.md">전체 케이스 매뉴얼</option>
+                <option value="case09_매일아침_매출보고_하네스에이전트.md">Case09 하네스 에이전트</option>
+                <option value="나머지_24케이스_하네스에이전트.md">나머지 24케이스 하네스 에이전트</option>
+              </select>
+            </div>
+            <a id="openMd" class="btn primary" href="에이전트_업무자동화_케이스_샘플.md">원문 열기</a>
+          </div>
+          <div id="mdViewer" class="viewer-body">Markdown 문서를 불러오는 중입니다.</div>
+        </div>
+      </section>
+
+      <section id="harness">
+        <h2>6. 하네스 에이전트 구조</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>하네스 에이전트란</h3>
+            <p>하네스 에이전트는 하나의 업무를 직접 모두 수행하는 프롬프트가 아니라, 하위 에이전트들을 순서대로 실행시키고 상태값과 트리거를 관리하는 오케스트레이터입니다.</p>
+          </div>
+          <div class="card">
+            <h3>공통 구조</h3>
+            <ul>
+              <li>목적</li>
+              <li>실행 흐름</li>
+              <li>상태값</li>
+              <li>하위 에이전트</li>
+              <li>하네스 메인 프롬프트</li>
+              <li>테스트 시나리오</li>
+              <li>구현 전 필요 정보</li>
+              <li>완료 기준</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note">
+          25개 케이스 중 Case09는 별도 상세 파일로, 나머지 24개는 통합 하네스 파일로 정리되어 있습니다.
+        </div>
+      </section>
+
+      <section id="deployment">
+        <h2>7. 배포 파일 구성</h2>
+        <p>정적 배포 시 아래 파일만 같은 폴더에 포함하면 됩니다. 최초 제공 원자료 텍스트 파일 2개는 제외합니다.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>포함 여부</th>
+              <th>파일명</th>
+              <th>역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>포함</td>
+              <td><code>index.html</code></td>
+              <td>종합 포털 홈</td>
+            </tr>
+            <tr>
+              <td>포함</td>
+              <td><code>에이전트_프롬프트_매뉴얼.html</code></td>
+              <td>케이스별 에이전트 프롬프트 조회</td>
+            </tr>
+            <tr>
+              <td>포함</td>
+              <td><code>바이브코딩_AtoZ_워크플로우_매뉴얼.html</code></td>
+              <td>빈 폴더부터 최종 산출물까지의 제작 여정</td>
+            </tr>
+            <tr>
+              <td>포함</td>
+              <td><code>에이전트_업무자동화_케이스_샘플.md</code></td>
+              <td>샘플 케이스 원문</td>
+            </tr>
+            <tr>
+              <td>포함</td>
+              <td><code>에이전트_업무자동화_전체_케이스.md</code></td>
+              <td>전체 케이스 원문</td>
+            </tr>
+            <tr>
+              <td>포함</td>
+              <td><code>case09_매일아침_매출보고_하네스에이전트.md</code></td>
+              <td>Case09 하네스 상세</td>
+            </tr>
+            <tr>
+              <td>포함</td>
+              <td><code>나머지_24케이스_하네스에이전트.md</code></td>
+              <td>나머지 24개 하네스 상세</td>
+            </tr>
+            <tr>
+              <td>제외</td>
+              <td><code>요약.txt</code></td>
+              <td>초기 분석용 원자료</td>
+            </tr>
+            <tr>
+              <td>제외</td>
+              <td><code>유툽_스크립트.txt</code></td>
+              <td>초기 분석용 전사 원문</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="warn-box">
+          배포 환경에서 Markdown 뷰어가 정상 작동하려면 위 Markdown 파일들이 <code>index.html</code>과 같은 디렉터리에 있어야 합니다.
+        </div>
+      </section>
+
+      <section id="qa">
+        <h2>8. 배포 전 검증</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>검증 항목</th>
+              <th>통과 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>홈 화면</td>
+              <td><code>index.html</code>을 열었을 때 개요와 산출물 맵이 보임</td>
+            </tr>
+            <tr>
+              <td>HTML 연결</td>
+              <td>프롬프트 매뉴얼과 A-to-Z 매뉴얼 링크가 열림</td>
+            </tr>
+            <tr>
+              <td>Markdown 연결</td>
+              <td>4개 Markdown 문서가 원문 링크 또는 뷰어로 확인됨</td>
+            </tr>
+            <tr>
+              <td>원본 txt 제외</td>
+              <td><code>요약.txt</code>, <code>유툽_스크립트.txt</code> 없이도 포털 주요 내용 확인 가능</td>
+            </tr>
+            <tr>
+              <td>케이스 인덱스</td>
+              <td>25개 케이스가 모두 표시됨</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const cases = [
+      "미팅 녹취 → 견적서 자동 생성 → 검수 → 고객 발송",
+      "세금계산서 자동 발행",
+      "입금 내역 이메일 파싱 → 입금 관리 등록 → 슬랙 알림",
+      "이메일 자동 분류 → 답장 작성 → 다국어 발송",
+      "스레드/SNS 글 작성 → 자가 검수 → 승인 후 발행",
+      "엑셀 거래 데이터 분석 → HTML 대시보드 → 성장 전략 도출",
+      "구글드라이브 파일/폴더 자동 정리",
+      "이메일 내용 기반 미팅 일정 생성 → 캘린더 등록 → 답장",
+      "스프레드시트 데이터 분석 → 노션 정리",
+      "매일 아침 매출 데이터 분석 → 보고서 이메일 발송",
+      "유튜브 댓글 수집 → AI 답변 → 텔레그램 승인 → 자동 답글 → 노션 기록",
+      "블로그 키워드 분석 프로그램 제작",
+      "네이버 블로그 관리 자동화",
+      "카카오톡 자동 응대",
+      "마케팅 자동화 툴",
+      "영업 관리: 문의 → 미팅 → 견적 → 계약 파이프라인",
+      "미팅 기록 자동 정리",
+      "매출/매입 관리",
+      "프로젝트/할일 관리",
+      "고객 관리 CRM",
+      "문서 관리 자동화",
+      "법인카드 사용 내역 관리",
+      "연차관리 기능 추가",
+      "재고관리 기능 추가",
+      "MRO/오픈마켓 상품 URL 기반 제품 페이지 생성"
+    ];
+
+    const caseList = document.getElementById("caseList");
+    caseList.innerHTML = cases.map((title, idx) => `
+      <div class="case-item">
+        <strong>Case ${String(idx + 1).padStart(2, "0")}</strong>
+        ${escapeHtml(title)}
+      </div>
+    `).join("");
+
+    const htmlSelect = document.getElementById("htmlSelect");
+    const htmlFrame = document.getElementById("htmlFrame");
+    const openHtml = document.getElementById("openHtml");
+    htmlSelect.addEventListener("change", () => {
+      htmlFrame.src = htmlSelect.value;
+      openHtml.href = htmlSelect.value;
+    });
+
+    const mdSelect = document.getElementById("mdSelect");
+    const mdViewer = document.getElementById("mdViewer");
+    const openMd = document.getElementById("openMd");
+
+    mdSelect.addEventListener("change", loadMarkdown);
+    loadMarkdown();
+
+    async function loadMarkdown() {
+      const file = mdSelect.value;
+      openMd.href = file;
+      mdViewer.innerHTML = `<p class="small">불러오는 중: <code>${escapeHtml(file)}</code></p>`;
+      try {
+        const res = await fetch(file);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        mdViewer.innerHTML = renderMarkdown(text);
+      } catch (err) {
+        mdViewer.innerHTML = `
+          <div class="warn-box">
+            <strong>Markdown 자동 불러오기 실패</strong>
+            <p>로컬 파일 환경에서는 브라우저 보안 정책 때문에 Markdown fetch가 차단될 수 있습니다.</p>
+            <p><a class="btn primary" href="${escapeAttr(file)}">원문 직접 열기</a></p>
+          </div>
+        `;
+      }
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.split(/\r?\n/);
+      let html = "";
+      let inCode = false;
+      let code = [];
+      let inTable = false;
+      let tableRows = [];
+      let inList = false;
+
+      function closeList() {
+        if (inList) {
+          html += "</ul>";
+          inList = false;
+        }
+      }
+
+      function flushCode() {
+        if (inCode) {
+          html += `<pre>${escapeHtml(code.join("\n"))}</pre>`;
+          code = [];
+          inCode = false;
+        }
+      }
+
+      function flushTable() {
+        if (!inTable) return;
+        html += "<table><tbody>";
+        tableRows.forEach((row, idx) => {
+          const cells = row.split("|").slice(1, -1).map(c => c.trim());
+          if (cells.every(c => /^:?-{3,}:?$/.test(c))) return;
+          const tag = idx === 0 ? "th" : "td";
+          html += "<tr>" + cells.map(c => `<${tag}>${inline(c)}</${tag}>`).join("") + "</tr>";
+        });
+        html += "</tbody></table>";
+        tableRows = [];
+        inTable = false;
+      }
+
+      for (const line of lines) {
+        if (line.startsWith("```")) {
+          if (inCode) {
+            flushCode();
+          } else {
+            closeList();
+            flushTable();
+            inCode = true;
+            code = [];
+          }
+          continue;
+        }
+
+        if (inCode) {
+          code.push(line);
+          continue;
+        }
+
+        if (/^\|.*\|$/.test(line.trim())) {
+          closeList();
+          inTable = true;
+          tableRows.push(line.trim());
+          continue;
+        } else {
+          flushTable();
+        }
+
+        if (/^# /.test(line)) {
+          closeList();
+          html += `<h1>${inline(line.replace(/^# /, ""))}</h1>`;
+        } else if (/^## /.test(line)) {
+          closeList();
+          html += `<h2>${inline(line.replace(/^## /, ""))}</h2>`;
+        } else if (/^### /.test(line)) {
+          closeList();
+          html += `<h3>${inline(line.replace(/^### /, ""))}</h3>`;
+        } else if (/^- /.test(line)) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${inline(line.replace(/^- /, ""))}</li>`;
+        } else if (/^\d+\. /.test(line)) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${inline(line.replace(/^\d+\. /, ""))}</li>`;
+        } else if (line.trim() === "---") {
+          closeList();
+          html += "<hr>";
+        } else if (line.trim()) {
+          closeList();
+          html += `<p>${inline(line)}</p>`;
+        } else {
+          closeList();
+        }
+      }
+
+      flushCode();
+      flushTable();
+      closeList();
+      return html;
+    }
+
+    function inline(s) {
+      return escapeHtml(s)
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+    }
+
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
