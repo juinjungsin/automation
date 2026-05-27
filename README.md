@@ -1,5 +1,7 @@
 # Automation Case Manuals
 
+Deployment trigger: 2026-05-27 19:30 KST.
+
 정적 HTML 기반 업무 자동화 케이스/하네스 에이전트 매뉴얼입니다.
 
 ## Entry Point
